@@ -3,3 +3,7 @@ git add .
 git commit -m "first commit"
 git remote add origin https://github.com/mailfxx-hue/test.git
 git push -u origin main
+
+
+git config --global user.email "mailfxx@gmail.com"
+git config --global user.name "mailfxx-hue"
