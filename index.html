@@ -1,1 +1,1318 @@
-<h1>Test111</h1>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аренда авто в Калининграде — AutoRent39 | Прокат автомобилей без водителя</title>
+  <meta name="description" content="Аренда автомобилей в Калининграде и Калининградской области. Прокат авто без водителя от 1500 руб/сутки. Большой выбор машин, страховка включена, подача к отелю.">
+  <meta name="keywords" content="аренда авто Калининград, прокат автомобилей Калининград, аренда машины Калининград, прокат авто Калининград недорого, аренда автомобиля Калининград без водителя">
+  <meta property="og:title" content="Аренда авто в Калининграде — AutoRent39">
+  <meta property="og:description" content="Прокат автомобилей в Калининграде от 1500 руб/сутки. Подача к отелю, аэропорту. Страховка включена.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://autorent39.ru/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Geologica:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --dark: #0A0A0F;
+      --dark2: #111118;
+      --dark3: #1A1A26;
+      --white: #F0EDE8;
+      --gray: #8A8A9A;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: var(--white);
+      font-family: 'Geologica', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* CUSTOM CURSOR */
+    .cursor {
+      position: fixed;
+      width: 12px; height: 12px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, width 0.2s, height 0.2s;
+      mix-blend-mode: screen;
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 40px; height: 40px;
+      border: 1px solid rgba(201,168,76,0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease, width 0.3s, height 0.3s, border-color 0.3s;
+    }
+    body:hover .cursor { opacity: 1; }
+
+    /* PARTICLES CANVAS */
+    #particles-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 24px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(10,10,15,0.95), transparent);
+      backdrop-filter: blur(2px);
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 4px;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .logo span { color: var(--white); }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 10px 28px;
+      font-family: 'Geologica', sans-serif;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: none;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+    .nav-cta:hover {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 50%),
+        linear-gradient(135deg, #0A0A0F 0%, #111118 50%, #0D0D15 100%);
+      z-index: 0;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 80px 80px;
+      z-index: 0;
+      transform-origin: center;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      padding: 0 60px;
+      max-width: 900px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 6px 16px;
+      margin-bottom: 32px;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(64px, 10vw, 140px);
+      line-height: 0.9;
+      letter-spacing: 2px;
+      margin-bottom: 32px;
+      animation: fadeUp 0.8s ease 0.1s both;
+    }
+
+    .hero-title .accent { color: var(--gold); }
+    .hero-title .outline {
+      -webkit-text-stroke: 1px rgba(201,168,76,0.4);
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--gray);
+      max-width: 480px;
+      margin-bottom: 48px;
+      animation: fadeUp 0.8s ease 0.2s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      animation: fadeUp 0.8s ease 0.3s both;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--dark);
+      padding: 16px 40px;
+      font-family: 'Geologica', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: none;
+      cursor: none;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.2);
+      transform: translateX(-100%);
+      transition: transform 0.4s;
+    }
+    .btn-primary:hover::after { transform: translateX(0); }
+
+    .btn-ghost {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: color 0.3s;
+    }
+    .btn-ghost:hover { color: var(--gold); }
+    .btn-ghost::before {
+      content: '';
+      width: 40px; height: 1px;
+      background: currentColor;
+      transition: width 0.3s;
+    }
+    .btn-ghost:hover::before { width: 60px; }
+
+    .hero-stats {
+      position: absolute;
+      bottom: 60px;
+      right: 60px;
+      display: flex;
+      gap: 48px;
+      z-index: 10;
+      animation: fadeUp 0.8s ease 0.4s both;
+    }
+
+    .stat { text-align: right; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 42px;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 11px;
+      color: var(--gray);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 60px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gray);
+      z-index: 10;
+      animation: fadeUp 1s ease 0.6s both;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+
+    /* PARALLAX SECTIONS */
+    .parallax-section {
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* SERVICES */
+    .services {
+      padding: 120px 60px;
+      background: var(--dark2);
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 80px;
+    }
+
+    .section-tag {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(40px, 6vw, 80px);
+      line-height: 0.95;
+      letter-spacing: 2px;
+    }
+
+    .section-desc {
+      font-size: 14px;
+      color: var(--gray);
+      max-width: 300px;
+      line-height: 1.7;
+      text-align: right;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .card {
+      background: var(--dark3);
+      padding: 48px 40px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s ease;
+      border: 1px solid rgba(201,168,76,0.06);
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .card:hover::before { transform: scaleX(1); }
+    .card:hover { transform: translateY(-4px); }
+
+    .card-icon {
+      font-size: 36px;
+      margin-bottom: 24px;
+      display: block;
+    }
+
+    .card-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+      color: var(--white);
+    }
+
+    .card-text {
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    .card-num {
+      position: absolute;
+      top: 32px; right: 32px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 64px;
+      color: rgba(201,168,76,0.06);
+      line-height: 1;
+    }
+
+    /* FLEET */
+    .fleet {
+      padding: 120px 60px;
+      background: var(--dark);
+      position: relative;
+      z-index: 2;
+    }
+
+    .fleet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 80px;
+    }
+
+    .car-card {
+      background: var(--dark3);
+      border: 1px solid rgba(201,168,76,0.08);
+      overflow: hidden;
+      transition: all 0.4s ease;
+      position: relative;
+    }
+    .car-card:hover {
+      border-color: rgba(201,168,76,0.3);
+      transform: translateY(-8px);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+    }
+
+    .car-img-wrap {
+      height: 200px;
+      background: linear-gradient(135deg, var(--dark2), var(--dark3));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .car-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--dark3), transparent);
+    }
+
+    .car-info { padding: 28px; }
+
+    .car-category {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .car-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .car-features {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .car-feat {
+      font-size: 11px;
+      color: var(--gray);
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .car-pricing {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .car-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      color: var(--gold);
+    }
+    .car-price span {
+      font-family: 'Geologica', sans-serif;
+      font-size: 12px;
+      color: var(--gray);
+      letter-spacing: 1px;
+    }
+
+    .car-btn {
+      background: transparent;
+      border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold);
+      padding: 10px 20px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: none;
+      text-decoration: none;
+      transition: all 0.3s;
+      font-family: 'Geologica', sans-serif;
+    }
+    .car-btn:hover {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    /* PARALLAX BANNER */
+    .parallax-banner {
+      height: 400px;
+      background:
+        radial-gradient(ellipse at center, rgba(201,168,76,0.12) 0%, transparent 70%),
+        linear-gradient(135deg, #0D0D15, #111118);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .parallax-banner-bg {
+      position: absolute;
+      inset: -20%;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      will-change: transform;
+    }
+
+    .banner-content {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .banner-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(48px, 8vw, 100px);
+      letter-spacing: 4px;
+      line-height: 0.95;
+      margin-bottom: 32px;
+    }
+
+    .banner-title .gold { color: var(--gold); }
+
+    /* HOW IT WORKS */
+    .how {
+      padding: 120px 60px;
+      background: var(--dark2);
+      position: relative;
+      z-index: 2;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 80px;
+      position: relative;
+    }
+
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: 12.5%;
+      right: 12.5%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+
+    .step {
+      padding: 0 32px;
+      text-align: center;
+    }
+
+    .step-num {
+      width: 56px; height: 56px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      color: var(--gold);
+      margin: 0 auto 32px;
+      background: var(--dark2);
+      position: relative;
+      z-index: 2;
+    }
+
+    .step-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .step-text {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    /* ADVANTAGES */
+    .advantages {
+      padding: 120px 60px;
+      background: var(--dark);
+      position: relative;
+      z-index: 2;
+    }
+
+    .adv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-top: 80px;
+    }
+
+    .adv-item {
+      background: var(--dark3);
+      padding: 48px;
+      display: flex;
+      gap: 32px;
+      align-items: flex-start;
+      border: 1px solid rgba(201,168,76,0.06);
+      transition: border-color 0.3s;
+    }
+    .adv-item:hover { border-color: rgba(201,168,76,0.2); }
+
+    .adv-icon {
+      font-size: 32px;
+      flex-shrink: 0;
+      width: 64px; height: 64px;
+      background: rgba(201,168,76,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .adv-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .adv-text {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    /* SEO TEXT BLOCK */
+    .seo-block {
+      padding: 80px 60px;
+      background: var(--dark2);
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid rgba(201,168,76,0.08);
+    }
+
+    .seo-inner {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .seo-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 40px;
+      letter-spacing: 2px;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .seo-text p {
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .seo-text strong { color: var(--white); font-weight: 500; }
+
+    /* CTA */
+    .cta-section {
+      padding: 120px 60px;
+      background: var(--dark);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(48px, 7vw, 96px);
+      line-height: 0.95;
+      letter-spacing: 3px;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .cta-sub {
+      font-size: 16px;
+      color: var(--gray);
+      margin-bottom: 48px;
+      position: relative;
+    }
+
+    .cta-phone {
+      display: block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 5vw, 64px);
+      color: var(--gold);
+      letter-spacing: 4px;
+      text-decoration: none;
+      margin-bottom: 48px;
+      transition: opacity 0.3s;
+      position: relative;
+    }
+    .cta-phone:hover { opacity: 0.8; }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark2);
+      padding: 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 48px;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      letter-spacing: 4px;
+      color: var(--gold);
+      margin-bottom: 16px;
+      display: block;
+      text-decoration: none;
+    }
+
+    .footer-desc {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    .footer-title {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      background: var(--dark);
+      padding: 24px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--gray);
+      letter-spacing: 1px;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      nav { padding: 20px 24px; }
+      .nav-links { display: none; }
+      .hero-content { padding: 0 24px; }
+      .hero-stats { right: 24px; gap: 24px; }
+      .services, .fleet, .how, .advantages, .cta-section { padding: 80px 24px; }
+      .seo-block { padding: 60px 24px; }
+      footer { padding: 48px 24px; grid-template-columns: 1fr; }
+      .footer-bottom { padding: 20px 24px; flex-direction: column; gap: 12px; }
+      .cards-grid, .fleet-grid, .adv-grid, .steps { grid-template-columns: 1fr; }
+      .steps::before { display: none; }
+      .section-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .section-desc { text-align: left; }
+      .seo-inner { grid-template-columns: 1fr; gap: 32px; }
+      body { cursor: auto; }
+      .cursor, .cursor-ring { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- PARTICLES -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="logo">AUTO<span>RENT</span>39</a>
+  <ul class="nav-links">
+    <li><a href="#fleet">Автопарк</a></li>
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#how">Как это работает</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+  </ul>
+  <a href="tel:+74012000000" class="nav-cta">Позвонить</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid" id="heroGrid"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Аренда авто · Калининград · 39 регион</div>
+    <h1 class="hero-title">
+      ПРОКАТ<br>
+      <span class="accent">АВТО</span><br>
+      <span class="outline">КАЛИНИНГРАД</span>
+    </h1>
+    <p class="hero-sub">Аренда автомобилей без водителя от 1500 ₽/сутки. Большой выбор машин, страховка включена, подача к отелю или аэропорту Храброво.</p>
+    <div class="hero-actions">
+      <a href="#fleet" class="btn-primary">Выбрать авто</a>
+      <a href="tel:+74012000000" class="btn-ghost">Позвонить сейчас</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">200+</div>
+      <div class="stat-label">Авто в парке</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">7 лет</div>
+      <div class="stat-label">На рынке</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4.9★</div>
+      <div class="stat-label">Рейтинг</div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    Листать вниз
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services parallax-section" id="services">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-tag">Что мы предлагаем</div>
+      <h2 class="section-title">НАШИ<br>УСЛУГИ</h2>
+    </div>
+    <p class="section-desc">Полный спектр услуг по аренде автомобилей в Калининграде и области</p>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card reveal">
+      <span class="card-icon">🚗</span>
+      <span class="card-num">01</span>
+      <div class="card-title">Прокат без водителя</div>
+      <p class="card-text">Аренда автомобиля в Калининграде без водителя от 1 суток. Все категории ТС — от эконом до премиум класса.</p>
+    </div>
+    <div class="card reveal">
+      <span class="card-icon">✈️</span>
+      <span class="card-num">02</span>
+      <div class="card-title">Подача к аэропорту</div>
+      <p class="card-text">Встретим в аэропорту Храброво и доставим авто прямо к выходу. Трансфер по всей Калининградской области.</p>
+    </div>
+    <div class="card reveal">
+      <span class="card-icon">🏨</span>
+      <span class="card-num">03</span>
+      <div class="card-title">Подача к отелю</div>
+      <p class="card-text">Доставим автомобиль к любому отелю Калининграда. Удобно для туристов и командировочных.</p>
+    </div>
+    <div class="card reveal">
+      <span class="card-icon">📋</span>
+      <span class="card-num">04</span>
+      <div class="card-title">Долгосрочная аренда</div>
+      <p class="card-text">Специальные условия при аренде авто на месяц и более. Скидки до 30% для корпоративных клиентов.</p>
+    </div>
+    <div class="card reveal">
+      <span class="card-icon">🛡️</span>
+      <span class="card-num">05</span>
+      <div class="card-title">КАСКО и страховка</div>
+      <p class="card-text">Полная страховая защита включена в стоимость. ОСАГО и КАСКО на весь период аренды автомобиля.</p>
+    </div>
+    <div class="card reveal">
+      <span class="card-icon">🗺️</span>
+      <span class="card-num">06</span>
+      <div class="card-title">Поездки по области</div>
+      <p class="card-text">Разрешаем поездки по всей Калининградской области. Балтийск, Светлогорск, Зеленоградск, Янтарный.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FLEET -->
+<section class="fleet parallax-section" id="fleet">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-tag">Аренда автомобилей</div>
+      <h2 class="section-title">АВТ<br>ОПАРК</h2>
+    </div>
+    <p class="section-desc">Более 200 автомобилей разных классов для аренды в Калининграде</p>
+  </div>
+
+  <div class="fleet-grid">
+    <div class="car-card reveal">
+      <div class="car-img-wrap">🚗</div>
+      <div class="car-info">
+        <div class="car-category">Эконом класс</div>
+        <div class="car-name">Lada Vesta / Granta</div>
+        <div class="car-features">
+          <span class="car-feat">⛽ Бензин</span>
+          <span class="car-feat">⚙️ МКПП</span>
+          <span class="car-feat">👥 5 мест</span>
+        </div>
+        <div class="car-pricing">
+          <div class="car-price">1500 <span>₽/сутки</span></div>
+          <a href="#contacts" class="car-btn">Забронировать</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="car-card reveal">
+      <div class="car-img-wrap">🚙</div>
+      <div class="car-info">
+        <div class="car-category">Комфорт класс</div>
+        <div class="car-name">Kia Rio / Hyundai Solaris</div>
+        <div class="car-features">
+          <span class="car-feat">⛽ Бензин</span>
+          <span class="car-feat">⚙️ АКПП</span>
+          <span class="car-feat">👥 5 мест</span>
+        </div>
+        <div class="car-pricing">
+          <div class="car-price">2200 <span>₽/сутки</span></div>
+          <a href="#contacts" class="car-btn">Забронировать</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="car-card reveal">
+      <div class="car-img-wrap">🚐</div>
+      <div class="car-info">
+        <div class="car-category">Внедорожник</div>
+        <div class="car-name">Hyundai Creta / Tucson</div>
+        <div class="car-features">
+          <span class="car-feat">⛽ Бензин</span>
+          <span class="car-feat">⚙️ АКПП</span>
+          <span class="car-feat">👥 5 мест</span>
+        </div>
+        <div class="car-pricing">
+          <div class="car-price">3500 <span>₽/сутки</span></div>
+          <a href="#contacts" class="car-btn">Забронировать</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARALLAX BANNER -->
+<div class="parallax-banner">
+  <div class="parallax-banner-bg" id="parallaxBg"></div>
+  <div class="banner-content reveal">
+    <div class="banner-title">
+      СВОБОДЕН<br>
+      <span class="gold">ВЫБИРАЙ</span>
+    </div>
+    <a href="#contacts" class="btn-primary">Забронировать сейчас</a>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how parallax-section" id="how">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-tag">Простой процесс</div>
+      <h2 class="section-title">КАК<br>АРЕНДОВАТЬ</h2>
+    </div>
+    <p class="section-desc">Аренда авто в Калининграде за 4 простых шага</p>
+  </div>
+
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <div class="step-title">Выберите авто</div>
+      <p class="step-text">Выберите автомобиль из нашего каталога по классу, цене или характеристикам</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <div class="step-title">Оставьте заявку</div>
+      <p class="step-text">Позвоните нам или заполните форму онлайн. Ответим в течение 5 минут</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <div class="step-title">Подпишите договор</div>
+      <p class="step-text">Оформим документы быстро. Нужен только паспорт и водительское удостоверение</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">04</div>
+      <div class="step-title">Получите авто</div>
+      <p class="step-text">Заберите автомобиль в нашем офисе или закажите подачу к удобному месту</p>
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section class="advantages parallax-section" id="advantages">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-tag">Почему мы</div>
+      <h2 class="section-title">НАШИ<br>ПРЕИМУЩЕСТВА</h2>
+    </div>
+    <p class="section-desc">Лучший прокат автомобилей в Калининграде по отзывам клиентов</p>
+  </div>
+
+  <div class="adv-grid">
+    <div class="adv-item reveal">
+      <div class="adv-icon">💰</div>
+      <div>
+        <div class="adv-title">Честные цены</div>
+        <p class="adv-text">Аренда авто в Калининграде от 1500 ₽/сутки без скрытых доплат. Страховка и неограниченный пробег уже включены.</p>
+      </div>
+    </div>
+    <div class="adv-item reveal">
+      <div class="adv-icon">🔧</div>
+      <div>
+        <div class="adv-title">Новый автопарк</div>
+        <p class="adv-text">Все автомобили не старше 3 лет. Регулярное техническое обслуживание и предрейсовая проверка каждого авто.</p>
+      </div>
+    </div>
+    <div class="adv-item reveal">
+      <div class="adv-icon">📞</div>
+      <div>
+        <div class="adv-title">Поддержка 24/7</div>
+        <p class="adv-text">Круглосуточная телефонная поддержка. Помогаем в любой ситуации на дорогах Калининградской области.</p>
+      </div>
+    </div>
+    <div class="adv-item reveal">
+      <div class="adv-icon">📄</div>
+      <div>
+        <div class="adv-title">Без залога</div>
+        <p class="adv-text">Аренда автомобиля в Калининграде без залога для постоянных клиентов. Гибкие условия для корпоративных клиентов.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEO TEXT -->
+<section class="seo-block">
+  <div class="seo-inner">
+    <div class="seo-title">АРЕНДА<br>АВТО<br>В КАЛИН<br>ИНГРАДЕ</div>
+    <div class="seo-text">
+      <p><strong>AutoRent39</strong> — ведущая компания по прокату автомобилей в Калининграде и Калининградской области. Мы предлагаем аренду авто без водителя на любой срок: от одного дня до нескольких месяцев.</p>
+      <p>Наш автопарк включает более 200 автомобилей различных классов — от бюджетного <strong>эконом-класса</strong> до комфортабельных <strong>внедорожников и премиум-седанов</strong>. Все машины оснащены кондиционером, современной навигацией и застрахованы по КАСКО и ОСАГО.</p>
+      <p><strong>Прокат авто в Калининграде</strong> удобен как для туристов, приехавших изучить янтарный край, так и для деловых путешественников. Мы осуществляем подачу автомобиля к аэропорту Храброво, любому отелю или адресу в городе.</p>
+      <p>Для аренды автомобиля необходим <strong>паспорт и водительское удостоверение</strong> со стажем от 2 лет. Минимальный возраст водителя — 21 год. Оформление занимает не более 15 минут.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section parallax-section" id="contacts">
+  <h2 class="cta-title reveal">ЗАБРОНИРУЙТЕ<br><span style="color:var(--gold)">ПРЯМО СЕЙЧАС</span></h2>
+  <p class="cta-sub reveal">Позвоните нам или напишите — ответим за 5 минут</p>
+  <a href="tel:+74012000000" class="cta-phone reveal">+7 (4012) 00-00-00</a>
+  <div class="hero-actions" style="justify-content:center;" class="reveal">
+    <a href="tel:+74012000000" class="btn-primary">Позвонить</a>
+    <a href="https://wa.me/74012000000" class="btn-ghost">WhatsApp</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <a href="/" class="footer-logo">AUTORENT39</a>
+    <p class="footer-desc">Аренда автомобилей в Калининграде и Калининградской области с 2017 года. Надёжно, удобно, по честной цене.</p>
+  </div>
+  <div>
+    <div class="footer-title">Навигация</div>
+    <ul class="footer-links">
+      <li><a href="#fleet">Автопарк</a></li>
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#how">Как арендовать</a></li>
+      <li><a href="#advantages">Преимущества</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-title">Контакты</div>
+    <ul class="footer-links">
+      <li><a href="tel:+74012000000">+7 (4012) 00-00-00</a></li>
+      <li><a href="mailto:info@autorent39.ru">info@autorent39.ru</a></li>
+      <li style="color:var(--gray);font-size:14px;">г. Калининград,<br>ул. Ленинский проспект, 1</li>
+      <li style="color:var(--gray);font-size:14px;margin-top:8px;">Режим работы:<br>Пн-Вс: 08:00 — 22:00</li>
+    </ul>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <div class="footer-copy">© 2025 AutoRent39. Аренда авто в Калининграде.</div>
+  <div class="footer-copy">Все права защищены</div>
+</div>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0;
+  let ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  });
+
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    cursorRing.style.left = ringX + 'px';
+    cursorRing.style.top = ringY + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .card, .car-card, .adv-item').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '20px';
+      cursor.style.height = '20px';
+      cursorRing.style.width = '60px';
+      cursorRing.style.height = '60px';
+      cursorRing.style.borderColor = 'rgba(201,168,76,0.8)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '12px';
+      cursor.style.height = '12px';
+      cursorRing.style.width = '40px';
+      cursorRing.style.height = '40px';
+      cursorRing.style.borderColor = 'rgba(201,168,76,0.5)';
+    });
+  });
+
+  // PARTICLES
+  const canvas = document.getElementById('particles-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+
+  const particles = [];
+  const maxParticles = 80;
+
+  class Particle {
+    constructor(x, y) {
+      this.x = x;
+      this.y = y;
+      this.size = Math.random() * 3 + 1;
+      this.speedX = (Math.random() - 0.5) * 2;
+      this.speedY = (Math.random() - 0.5) * 2 - 1;
+      this.life = 1;
+      this.decay = Math.random() * 0.015 + 0.008;
+      this.hue = Math.random() * 20 + 35;
+    }
+    update() {
+      this.x += this.speedX;
+      this.y += this.speedY;
+      this.life -= this.decay;
+      this.size *= 0.98;
+    }
+    draw() {
+      ctx.save();
+      ctx.globalAlpha = this.life * 0.7;
+      ctx.fillStyle = `hsl(${this.hue}, 80%, 60%)`;
+      ctx.shadowBlur = 8;
+      ctx.shadowColor = `hsl(${this.hue}, 80%, 60%)`;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  let lastMouseX = 0, lastMouseY = 0;
+
+  document.addEventListener('mousemove', e => {
+    const dx = e.clientX - lastMouseX;
+    const dy = e.clientY - lastMouseY;
+    const speed = Math.sqrt(dx * dx + dy * dy);
+
+    if (speed > 2) {
+      const count = Math.min(Math.floor(speed / 3), 5);
+      for (let i = 0; i < count; i++) {
+        if (particles.length < maxParticles) {
+          particles.push(new Particle(
+            e.clientX + (Math.random() - 0.5) * 10,
+            e.clientY + (Math.random() - 0.5) * 10
+          ));
+        }
+      }
+    }
+    lastMouseX = e.clientX;
+    lastMouseY = e.clientY;
+  });
+
+  function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = particles.length - 1; i >= 0; i--) {
+      particles[i].update();
+      particles[i].draw();
+      if (particles[i].life <= 0) particles.splice(i, 1);
+    }
+    requestAnimationFrame(animateParticles);
+  }
+  animateParticles();
+
+  // PARALLAX
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+
+    const heroGrid = document.getElementById('heroGrid');
+    if (heroGrid) heroGrid.style.transform = `translateY(${scrollY * 0.3}px)`;
+
+    const parallaxBg = document.getElementById('parallaxBg');
+    if (parallaxBg) {
+      const rect = parallaxBg.parentElement.getBoundingClientRect();
+      parallaxBg.style.transform = `translateY(${-rect.top * 0.2}px)`;
+    }
+  });
+
+  // REVEAL ON SCROLL
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
